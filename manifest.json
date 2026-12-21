@@ -1,0 +1,32 @@
+{
+  "manifest_version": "0.3",
+  "name": "khebbich-mcp",
+  "display_name": "KHEBBICH DZ",
+  "version": "0.1.0",
+  "description": "Search academic resources, modules and the January 2027 exam snapshot.",
+  "author": {
+    "name": "ayoubsarri"
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "server.cjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server.cjs"
+      ],
+      "env": {
+        "KHEBBICH_CATALOG": "${user_config.catalog}"
+      }
+    }
+  },
+  "user_config": {
+    "catalog": {
+      "type": "string",
+      "title": "Catalog folder or HTTPS base URL",
+      "description": "Absolute path to the KHEBBICH release folder, or trusted site URL. Leave empty for a synthetic demo.",
+      "required": false,
+      "default": ""
+    }
+  }
+}

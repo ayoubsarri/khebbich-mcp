@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "khebbich-dz": {
+      "command": "node",
+      "args": [
+        "/absolute/path/to/server.cjs"
+      ],
+      "env": {
+        "KHEBBICH_CATALOG": "/absolute/path/to/release"
+      }
+    }
+  }
+}
