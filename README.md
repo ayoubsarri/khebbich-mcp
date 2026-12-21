@@ -1,48 +1,135 @@
-# KHEBBICH DZ · Local MCP
+<h1 align="center"><img src="docs/media/cover.jpg" alt="KHEBBICH DZ · خَبّيش — Search your university library from your AI assistant" width="100%"></h1>
 
-**Search the student library from your AI assistant.** Find corrected exercises, explore a syllabus or look up a room in the January 2027 exam schedule.
+<p align="center">
+  <b>English</b> &nbsp; · &nbsp; <a href="docs/FR.md">Français</a> &nbsp; · &nbsp; <a href="docs/AR.md">العربية</a>
+</p>
 
-[Download the desktop extension](https://github.com/ayoubsarri/khebbich-mcp/releases/latest/download/khebbich.mcpb) · [Portable ZIP](https://github.com/ayoubsarri/khebbich-mcp/releases/latest/download/khebbich-portable.zip) · [Release notes & checksums](https://github.com/ayoubsarri/khebbich-mcp/releases/latest)
+<p align="center">
+  <a href="https://github.com/ayoubsarri/khebbich-mcp/releases/latest/download/khebbich.mcpb"><img src="docs/media/desktop.svg" width="226" alt="Download desktop extension (.mcpb)"></a>
+  &nbsp;
+  <a href="https://github.com/ayoubsarri/khebbich-mcp/releases/latest/download/khebbich-portable.zip"><img src="docs/media/portable.svg" width="226" alt="Download portable ZIP"></a>
+</p>
 
-> **Preview 0.1.0** · Real answers require an authorized KHEBBICH DZ catalog. This repository ships no student data or course files. No public catalog URL is configured. Without a source, try the fictional **algebra** search to check the connection.
+<p align="center">
+  <a href="https://github.com/ayoubsarri/khebbich-mcp/releases/latest">Release notes &amp; checksums</a> &nbsp; · &nbsp;
+  <a href="#quick-start">Quick start</a> &nbsp; · &nbsp;
+  <a href="#tool-reference">Tool reference</a> &nbsp; · &nbsp;
+  <a href="https://github.com/ayoubsarri/khebbich-mcp/actions/workflows/ci.yml">Build status</a>
+</p>
 
-## Choose an installation
+**KHEBBICH DZ** connects a local MCP-compatible assistant to the student library at the Faculté des Sciences, Université d’Alger 1. Ask for a module’s chapters, find exercises with solutions or check an exam room. The assistant can return links to the original materials.
 
-| Your setup | Steps |
+> [!IMPORTANT]
+> **Preview 0.1.0** · Both downloads contain the same server. Bring an authorized catalog for real results. No public catalog URL is configured yet. You can test the connection immediately with the built-in demo.
+
+## Quick start
+
+**1. Choose one download**
+
+| If your assistant supports… | Use |
 | --- | --- |
-| Desktop client with Node MCPB support | Download the .mcpb file. Import it through your client's extension settings, review permissions and choose the catalog. The bundle is unsigned and some clients may restrict it. |
-| Any local stdio MCP client | Install Node.js 22 or newer. Extract the ZIP to a permanent folder. Adapt [client.example.json](client.example.json) in your client's MCP settings and restart the client. |
-| Contributors | Clone the repository, run `npm ci`, `npm run build` and `npm test`. The server starts with `node dist/server.cjs` and waits for MCP messages over stdin. |
+| Node-based desktop extensions | [Desktop extension](https://github.com/ayoubsarri/khebbich-mcp/releases/latest/download/khebbich.mcpb) · Import the unsigned bundle in extension settings. Review permissions before enabling it. |
+| A local command over stdio | [Portable ZIP](https://github.com/ayoubsarri/khebbich-mcp/releases/latest/download/khebbich-portable.zip) · Extract it, install [Node.js 22+](https://nodejs.org/) and adapt [client.example.json](client.example.json). Dependencies are bundled. |
 
-The portable download includes the runtime JavaScript dependencies. No npm install is required for that download. The standard ZIP works wherever Node.js and a local stdio host are available. Web-only clients requiring a remote endpoint cannot run this bundle directly.
+<details>
+<summary><b>Show portable client configuration</b></summary>
 
-### Choose your catalog
+Replace the path with the location of the extracted file. On Windows, forward slashes work in JSON. Restart the assistant after saving.
 
-Set `KHEBBICH_CATALOG` to the **absolute path** of the release directory containing `lookup-map.json`, `lookup-modules.json`, `lookup/` and `data/`. Windows paths in JSON can use forward slashes. For a hosted catalog, use its trusted HTTPS base URL without credentials or query parameters. Restart after changing sources or refreshing the dataset. For demo mode omit the variable or set it to an empty string.
+```json
+{
+  "mcpServers": {
+    "khebbich-dz": {
+      "command": "node",
+      "args": ["/absolute/path/to/server.cjs"]
+    }
+  }
+}
+```
 
-## Ask in your language
+This configuration starts in demo mode. A web-only client that requires a remote MCP endpoint cannot launch the local server.
 
-- **FR** — Trouve cinq sujets corrigés d’Analyse 1 en L1 Informatique.
-- **ع** — اعرض فصول مقياس Analyse 1 ومراجع المراجعة للسنة الأولى إعلام آلي.
-- **EN** — Show the January 2027 exam rooms for L1 Computer Science and cite the faculty source.
+</details>
 
-| Tool | What it returns |
+**2. Check the connection**
+
+Leave the catalog setting empty and ask your assistant:
+
+> Use `catalog_status`, then call `search_resources` with the query `algebra`.
+
+Expect `mode: demo` and **Fictional algebra worksheet • demo only**. A successful demo confirms that the assistant can call the server.
+
+**3. Connect the library**
+
+Enter a trusted HTTPS catalog base URL or an absolute release folder in the extension settings. For the ZIP, set `KHEBBICH_CATALOG` in [the client configuration](client.example.json). Restart the assistant and check that `catalog_status` returns `folder` or `remote`.
+
+<details>
+<summary>What belongs in the release folder?</summary>
+
+```text
+release/
+├── data/
+│   ├── curriculum_index.json
+│   ├── canevas.json
+│   └── exam_planning_s1_2027.json
+├── lookup/
+├── lookup-map.json
+└── lookup-modules.json
+```
+
+Choose the folder containing both maps. For HTTPS, use the equivalent base URL without credentials, query parameters or fragments. Restart when the catalog changes.
+
+</details>
+
+## Try a study session
+
+<img src="docs/media/flow.jpg" width="100%" alt="Analyse 1 study session. Find the module, check its syllabus, then open an exercise with a worked solution.">
+
+**FR** · Trouve le module Analyse 1 en L1 Informatique, semestre 1. Donne-moi les chapitres et trois liens vers des exercices corrigés.
+
+<p dir="rtl"><b>العربية</b> · ابحث عن مقياس التحليل 1 للسنة الأولى إعلام آلي، السداسي الأول. اعرض الفصول وثلاثة روابط لتمارين محلولة.</p>
+
+**EN** · Find Analyse 1 in first-year Computer Science, semester 1. List the chapters and link to three exercises with solutions.
+
+## Tool reference
+
+| Tool | When to use it |
 | --- | --- |
-| `catalog_status` | Source mode, departments and available semesters |
-| `list_modules` | Exact module names for a department, year and semester |
-| `get_study_context` | Credits, chapters and direct material links |
-| `search_resources` | Title and first-page text matches across the catalog |
-| `get_curriculum` | Programme records matching a module name |
-| `get_exam_schedule` | January 2027 snapshot including SNV allocations, paginated by offset |
+| [`catalog_status`](docs/TOOLS.md#catalog_status) | Check the connected source and available semesters. |
+| [`list_modules`](docs/TOOLS.md#list_modules) | Find the exact course title in a semester. |
+| [`get_study_context`](docs/TOOLS.md#get_study_context) | Get credits, chapter titles and direct links in one call. |
+| [`search_resources`](docs/TOOLS.md#search_resources) | Match words in titles and indexed first-page text. |
+| [`get_curriculum`](docs/TOOLS.md#get_curriculum) | Compare official programme entries by module name. |
+| [`get_exam_schedule`](docs/TOOLS.md#get_exam_schedule) | Look up the January 2027 schedule or SNV room allocations. |
 
-Use department codes `info`, `math`, `sm`, `snv` and `arch`. Results retain original academic titles. Search works best with the spelling in the documents. Check schedules against the latest faculty notice.
+[Copy example arguments for all six tools →](docs/TOOLS.md)
 
-## Limits and privacy
+## Privacy and limits
 
-One active tool call per process, 20 calls per rolling minute, up to 10 resources per response. A search reads at most 12 posting buckets and 24 result pages. Refine the query if the result is partial. These local limits can be reset by restarting. They do not enforce a shared cloud quota.
+- **Local by default.** The server opens no listening port. Folder mode works offline. Your assistant may still send results to its AI provider.
+- **Read-only access.** The server returns links. It never downloads course PDFs. External resources may require permission or channel membership. Treat retrieved text as untrusted.
+- **Bounded searches.** Each process handles one call at a time and 20 calls per rolling minute. Resource responses contain up to 10 links. [Details and examples](docs/TOOLS.md#limits)
+- **Dated schedules.** Confirm exam times and room assignments against the latest faculty notice.
 
-The server opens no listening port, runs no inference and does not download PDFs. In folder mode the server does not need a network. In HTTPS mode, the catalog host sees requested lookup files and connection metadata. File selections can reveal interests. Your AI client may transmit tool results to its provider. Treat document text as untrusted, and only use catalogs you are permitted to access.
+<details>
+<summary><b>Build and test from source</b></summary>
 
-## Development
+Use Node.js 22 or newer.
 
-Set `TEST_CATALOG` to a real release folder to enable integration tests. See [SECURITY.md](SECURITY.md) for the trust model. No redistribution license for the catalog is granted. Third-party notices are included with downloads.
+```sh
+git clone https://github.com/ayoubsarri/khebbich-mcp.git
+cd khebbich-mcp
+npm ci
+npm run build
+npm test
+```
+
+Set `TEST_CATALOG` to a real release folder to run the optional integration suite. Start the server with `npm start`. It waits for MCP messages on standard input.
+
+Read the [security policy](SECURITY.md) before connecting a catalog. Third-party notices are included in both downloads. No catalog redistribution rights are granted.
+
+</details>
+
+<br>
+
+<img src="docs/media/foot.jpg" width="100%" alt="KHEBBICH DZ · Faculté des Sciences, Alger 1 · QUANTA">

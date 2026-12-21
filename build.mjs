@@ -28,5 +28,14 @@ for (const p of packages) {
     notices += p + "\n" + readFileSync(p + "/" + file, "utf8") + "\n";
 }
 writeFileSync("dist/THIRD-PARTY.txt", notices);
-for (const f of ["manifest.json", "README.md", "client.example.json"])
+for (const f of ["manifest.json", "client.example.json"])
   copyFileSync(f, "dist/" + f);
+
+// Keep the guide usable when the extension is unpacked outside the repository.
+const repo = "https://github.com/ayoubsarri/khebbich-mcp";
+const guide = readFileSync("README.md", "utf8")
+  .replaceAll('src="docs/media/', 'src="' + repo + '/raw/main/docs/media/')
+  .replaceAll('href="docs/', 'href="' + repo + '/blob/main/docs/')
+  .replaceAll('](docs/', '](' + repo + '/blob/main/docs/')
+  .replaceAll('](SECURITY.md)', '](' + repo + '/blob/main/SECURITY.md)');
+writeFileSync("dist/README.md", guide);
