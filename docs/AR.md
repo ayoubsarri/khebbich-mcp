@@ -1,4 +1,4 @@
-![خَبّيش · مكتبتك الجامعية](media/cover.jpg)
+![خَبّيش · مكتبتك الجامعية](media/cover-khebicho.jpg)
 
 [English](../README.md)　·　[Français](FR.md)　·　**العربية**
 

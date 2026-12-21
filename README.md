@@ -1,4 +1,4 @@
-<h1 align="center"><img src="docs/media/cover.jpg" alt="KHEBBICH DZ · خَبّيش — Search your university library from your AI assistant" width="100%"></h1>
+<h1 align="center"><img src="docs/media/cover-khebicho.jpg" alt="KHEBBICH DZ · خَبّيش — Search your university library from your AI assistant" width="100%"></h1>
 
 <p align="center">
   <b>English</b> &nbsp; · &nbsp; <a href="docs/FR.md">Français</a> &nbsp; · &nbsp; <a href="docs/AR.md">العربية</a>

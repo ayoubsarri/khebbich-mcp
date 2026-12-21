@@ -1,4 +1,4 @@
-![KHEBBICH DZ · Assistant universitaire local](media/cover.jpg)
+![KHEBBICH DZ · Assistant universitaire local](media/cover-khebicho.jpg)
 
 [English](../README.md)　·　**Français**　·　[العربية](AR.md)
 
