@@ -60,11 +60,18 @@ export async function get(file) {
   return value;
 }
 export const shard = (k) => get("lookup/" + k + ".json");
+function indexedTitle(row) {
+  const display = row[18];
+  return display?.v === 1 && typeof display.t === "string" ? display.t : "";
+}
+
 export function resource(r, d) {
   const id = String(r[11] || ""),
     tg = String(r[12] || "");
   return {
-    title: r[0],
+    title: indexedTitle(r)
+      ? indexedTitle(r) + (r[18].c ? " [" + r[18].c + "]" : "")
+      : r[0],
     department: d,
     year: r[1],
     semester: r[2],
@@ -147,7 +154,7 @@ export async function search({ query, limit, department, year, corrected }) {
       (corrected && !r[15])
     )
       continue;
-    const text = norm(r[0] + " " + r[17]);
+    const text = norm(r[0] + " " + r[17] + " " + indexedTitle(r));
     if (words.every((w) => text.includes(w))) items.push(resource(r, d));
     if (items.length === limit) break;
   }
